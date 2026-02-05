@@ -1,0 +1,64 @@
+\documentclass[12pt,letterpaper]{article}
+
+% Packages
+\usepackage[margin=0.75in,bottom=1.2cm]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{array}
+\usepackage{color}
+\usepackage[x11names]{xcolor}
+\usepackage{enumitem}                               % enumerate
+\usepackage{fancyhdr}                               % header and footer
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{titling}
+\usepackage{listings}
+
+% Page Setting
+\setlength{\headheight}{10pt}   % with titling
+\setlength{\headsep}{5pt}
+\setlength{\droptitle}{0cm}     % spacing between title and page top
+\setlength{\parindent}{0pt}     % indent width
+\setlength{\parskip}{8pt}       % paragraph spacing
+\pagestyle{fancy}               % in fancyhdr
+\lhead{} \chead{} \rhead{}
+\lfoot{} \cfoot{} \rfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\linespread{1.1}
+\lstnewenvironment{coding}[1][C++]{
+\lstset{
+language=#1,
+basicstyle=\small\ttfamily,
+firstnumber=1,
+numberfirstline=true,
+numbers=left,
+numberstyle=\scriptsize\ttfamily,
+stepnumber=1,
+numbersep=1em,
+backgroundcolor=\color{white},
+showspaces=false,
+showstringspaces=false,
+showtabs=false,
+frame=false,
+tabsize=2,
+captionpos=b,
+breaklines=true,
+breakatwhitespace=false,
+escapeinside={\%*}{*)},
+morekeywords={constexpr},
+keywordstyle=\bfseries\color{Blue1},
+commentstyle=\bfseries\color{Orange3},
+stringstyle=\itshape\color{Green4},
+framesep=0.5em,
+xleftmargin=1.5em,
+}
+}{}
+
+\begin{document}
+{
+    \centering
+    {\Large\textbf{CS 395T Homework 1}}\par
+    {\large Chang-Yen Li (cl54469)}\par
+}
+\input{content.tex}
+\end{document}
