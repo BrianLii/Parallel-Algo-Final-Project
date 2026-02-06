@@ -115,7 +115,7 @@ Matrix-Vector-Multiply(A, x, y, n, p):
     y[i*block_size:(i+1)*block_size-1] = global_write(y_block) # EW
 \end{coding}
 
-The algorithm consists of two phases: The first one computes partial matrix-vector products, and the second one performs a reduction to sum these partial results.
+The algorithm consists of two phases: The first computes partial matrix-vector products, and the second performs a reduction to sum these partial results.
 
 Phase 1: Each of the $p^2$ processors computes a partial matrix-vector product in parallel. For each processor, there are $O((n/p)^2)$ arithmetic operations, $O((n/p)^2)$ reads, and $O(n/p)$ writes. Therefore:
 \begin{align*}
