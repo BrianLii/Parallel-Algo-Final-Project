@@ -92,6 +92,53 @@ The algorithm consists of two phases: First one computes local block sums, and t
     \item \textbf{Work Efficiency:} The algorithm is work efficient because $W(n,p) = W(n,1) = O(n)$ 
 \end{itemize}
 \item % 4
+In this problem, we suppose that $n$ is divisible by $p$ for simplicity.
+
+Consider the following PRAM algorithm:
+\begin{coding}[bash]
+Matrix-Vector-Multiply(A, x, y, n, p):
+  block_size = n / p
+  parfor i = 0 to p-1
+    parfor j = 0 to p-1
+      A_block = global_read(
+        A[i*block_size:(i+1)*block_size-1]
+         [j*block_size:(j+1)*block_size-1]
+      ) # ER
+      x_block = global_read(x[j*block_size:(j+1)*block_size-1]) # CR
+      local_sum = SEQ_MATVEC(A_block, x_block)  # sequential
+      # note: each partial_y[i][j] is vector of size block_size
+      partial_y[i][j] = global_write(local_sum) # EW
+      
+  parfor i = 0 to p-1
+    # parallel binary tree reduction
+    y_block = reduction(partial_y[i], p) 
+    y[i*block_size:(i+1)*block_size-1] = global_write(y_block) # EW
+\end{coding}
+
+The algorithm consists of two phases: The first one computes partial matrix-vector products, and the second one performs a reduction to sum these partial results.
+
+Phase 1: Each of the $p^2$ processors computes a partial matrix-vector product in parallel. For each processor, there are $O((n/p)^2)$ arithmetic operations, $O((n/p)^2)$ reads, and $O(n/p)$ writes. Therefore:
+\begin{align*}
+  T &= O((n/p)^2) \\
+  W &= O(p^2 \cdot (n/p)^2) = O(n^2)
+\end{align*}
+
+Phase 2: For each of the $p$ blocks: We need to sum $p$ partial result vectors (each of size $n/p$). We can perform this reduction using $p$ processors in a binary tree fashion. The reduction takes $O(\log p)$ steps, and each step involves adding two vectors of size $n/p$, which takes $O(n/p)$ time. There are a total of $p-1$ such additions. Therefore:
+\begin{align*}
+  T &= O((n/p) \log p) \\
+  W &= O(p \cdot (p-1) \cdot(n/p)) = O(pn)
+\end{align*}
+
+In total, the algorithm has:
+\begin{align*}
+  T(n,p) &= O\left( \frac{n^2}{p^2} + \frac{n}{p} \log p \right) \\
+  W(n,p) &= O(n^2 + pn) = O(n^2)
+\end{align*}
+Speedup:
+\[
+  S(n,p) = \frac{T_{\text{sequential}}(n)}{T(n,p)} = O\left( \frac{n^2}{\frac{n^2}{p^2} + \frac{n}{p} \log p} \right) = O\left( \frac{p^2}{1 + \frac{p \log p}{n}} \right)
+\]
+The algorithm is work efficient because $W(n,p) = O(n^2) = W_{\text{sequential}}(n)$.
 \item % 5
 \item % 6 
 \end{enumerate}
