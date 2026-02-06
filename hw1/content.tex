@@ -47,13 +47,14 @@ Reduction(A, n, p):
       S[pid] = global_write(a1 + a2)  # EW
     step = step * 2
 
-  return S[0]
+  answer = global_read(S[0])          # ER
+  return answer
 \end{coding}
 
 
 The algorithm consists of two phases: First one computes local block sums, and the second one performs a tree reduction on these sums. 
 \begin{itemize}
-    \item Let $p' = \min(p, n)$. 
+    \item Let $p' = \min(p, n)$.
     \item \textbf{Work:} 
     \begin{enumerate}
         \item Phase 1: There are a total of $n$ reads, $p'$ writes, and $n-1$ additions across all processors.
@@ -68,13 +69,11 @@ The algorithm consists of two phases: First one computes local block sums, and t
         \item Phase 2: The \texttt{while} loop runs for $\lceil \log p' \rceil$ iterations. Within each iteration, the \texttt{parfor} loop executes in $O(1)$ time. So, this phase takes $O(\log p')$ time.
     \end{enumerate}
     Thus, the total time is:
-    \[ T(n, p) = O\left(\frac{n}{p'} + \log p'\right) = O\left(\frac{n}{\min(p, n)} + \log(\min(p, n))\right) \]
-
-
+    \[ T(n, p) = O\left(\frac{n}{p'} + \log p'\right)\]
 
     \item \textbf{Speedup:}
     \[
-      S(n, p) = \frac{T(n, 1)}{T(n, p)} = \frac{O(n)}{T(n, p)}
+      S(n, p) = \frac{T(n, 1)}{T(n, p)} = \frac{O(n)}{T(n, p)} =O\left(\frac{n}{\frac{n}{p'} + \log p'}\right) = O\left(\frac{np'}{n + p' \log p'}\right)
     \]
     % \begin{itemize}
     %   \item If $p \ll n$, then $T(n, p)=O(n/p+\log p)=O(n/p)$. Thus, $S(n, p)=O(p)$.
@@ -83,7 +82,7 @@ The algorithm consists of two phases: First one computes local block sums, and t
 
     \item \textbf{Efficiency:}
     \[
-      E(n, p) = \frac{S(n, p)}{p}
+      E(n, p) = \frac{S(n, p)}{p} = O\left(\frac{p'}{p} \cdot \frac{n}{n + p' \log p'}\right) = O\left(\frac{n}{n + p' \log p'}\right)
     \]
     % \begin{itemize}
     %   \item If $p \ll n$, then $E(n,p)=O(p/p)=O(1)$.
