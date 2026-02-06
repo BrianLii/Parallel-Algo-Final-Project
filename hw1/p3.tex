@@ -44,7 +44,7 @@ The algorithm consists of two phases: First one computes local block sums, and t
 
     \item \textbf{Speedup:}
     \[
-      S(n, p) = \frac{T(n, 1)}{T(n, p)} = \frac{O(n)}{T(n, p)} =O\left(\frac{n}{\frac{n}{p'} + \log p'}\right) = O\left(\frac{np'}{n + p' \log p'}\right)
+      S(n, p) = \frac{T_{\text{seq}}(n)}{T(n, p)} = \frac{O(n)}{T(n, p)} =O\left(\frac{n}{\frac{n}{p'} + \log p'}\right) = O\left(\frac{np'}{n + p' \log p'}\right)
     \]
     % \begin{itemize}
     %   \item If $p \ll n$, then $T(n, p)=O(n/p+\log p)=O(n/p)$. Thus, $S(n, p)=O(p)$.
@@ -60,5 +60,5 @@ The algorithm consists of two phases: First one computes local block sums, and t
     %   \item Otherwise, $E(n,p)=O((n/\log n)/p)=O(n/(p \log n))$.
     % \end{itemize}
 
-    \item \textbf{Work Efficiency:} The algorithm is work efficient because $W(n,p) = W(n,1) = O(n)$ 
+    \item \textbf{Work Efficiency:} The algorithm is work efficient because $W(n,p) = W_{\text{seq}}(n) = O(n)$ 
 \end{itemize}
