@@ -1,0 +1,22 @@
+\textbf{Work-Depth:}
+\begin{itemize}
+    \item \textbf{Work:} $O(i)$ per $x_i$, so $W(n) = O(n^2)$
+    \item \textbf{Depth:} Each $x_i$ depends on $x_{i-1}$, so each $x_i$ can only be computed sequentially after $x_{i-1}$ is computed. For each $x_i$, the $A_{ij}x_j$ can be computed in parallel ($O(1)$ depth). The depth of computing the summation of these products is $O(\log i) = O(\log n)$ if we use a binary tree reduction. Therefore, the depth of the entire algorithm $D(n) = O(n\log n)$
+\end{itemize}
+
+\textbf{PRAM:}
+
+In the following analysis, we assume $p\leq n$. Otherwise, we substitute $p$ with $n$.
+
+For each $x_i$: Each of the $p$ processor compute $O(n/p)$ products. Then apply the binary tree reduction algorithm from lecture to compute the summation of these products in parallel. 
+
+From the lecture, we know the time and work of the PRAM reduction algorithm:
+\[
+    T_r(n, p) = O\left(\frac{n}{p} + \log p\right), \quad W_r(n, p) = O(n)
+\]
+
+The total time and work of the algorithm is:
+\begin{align*}
+    T(n, p) &= O(n) \cdot O\left(\frac{n}{p} + T_r(n, p)\right) = O\left(\frac{n^2}{p} + n \log p\right) \\
+    W(n, p) &= O(n) \cdot O\left(\frac{n}{p}\cdot p + W_r(n, p)\right)= O(n^2)
+\end{align*}
