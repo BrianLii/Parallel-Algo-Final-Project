@@ -1,144 +1,14 @@
 \begin{enumerate}
 \stepcounter{enumi}
-\item % 2 
-Consider the following work-depth algorithm:
-\begin{coding}[Java]
-Outer-Product(n, x, y, A):
-  parfor i = 0 to n-1
-    parfor j = 0 to n-1
-      A[i][j] = x[i] * y[j]
-\end{coding}
-\begin{itemize}
-  \item Work:
-
-  The inner loop: $W=\sum_j{W_j}=\sum_j{1}=n$\\
-  The outer loop: $W=\sum_i{W_i}=\sum_i{n}=n^2$
-
-  $\therefore$ the work $W(n)=n^2$
-  \item Depth:
-
-  The inner loop: $D=\max_j{D_j}=\max_j{1}=1$\\
-  The outer loop: $D=\max_i{D_i}=\max_i{1}=1$
-  
-  $\therefore$ the depth $D(n)=1$
-  \item Parallelism: 
-  
-  $P(n)=W(n)/D(n)=n^2$
-\end{itemize}
+\item % 2
+\input{p2}
 
 \item % 3
-Consider the following PRAM algorithm:
-\begin{coding}[bash]
-Reduction(A, n, p):
-  p = min(p, n)  
-  block_size = ceil(n / p)
-  parfor pid = 0 to p-1
-    block_sum = 0
-    for i = pid*block_size to min((pid+1)*block_size-1, n-1)
-      a = global_read(A[i])           # ER
-      block_sum += a
-    S[pid] = global_write(block_sum)  # EW
-  
-  step = 1
-  while step < p
-    parfor pid = 0 to (p-1) step-by (step*2)
-      a1 = global_read(S[pid])        # ER
-      a2 = global_read(S[pid + step]) # ER
-      S[pid] = global_write(a1 + a2)  # EW
-    step = step * 2
+\input{p3}
 
-  answer = global_read(S[0])          # ER
-  return answer
-\end{coding}
-
-
-The algorithm consists of two phases: First one computes local block sums, and the second one performs a tree reduction on these sums. 
-\begin{itemize}
-    \item Let $p' = \min(p, n)$.
-    \item \textbf{Work:} 
-    \begin{enumerate}
-        \item Phase 1: There are a total of $n$ reads, $p'$ writes, and $n-1$ additions across all processors.
-        \item Phase 2: This phase is a binary tree reduction on $p'$ elements, which requires $p'-1$ additions and corresponding $O(p')$ reads/writes.
-    \end{enumerate}
-    Since $p' = \min(p, n) \le n$, the total number of operations is $O(n + p') = O(n)$. \\
-    Therefore, $W(n, p) = O(n)$.
-
-    \item \textbf{Time:} The total time is the sum of the two phases:
-    \begin{enumerate}
-        \item Phase 1: Each processor handles a block of size $\lceil n/p' \rceil$. This sequential accumulation takes $O(n/p')$ time.
-        \item Phase 2: The \texttt{while} loop runs for $\lceil \log p' \rceil$ iterations. Within each iteration, the \texttt{parfor} loop executes in $O(1)$ time. So, this phase takes $O(\log p')$ time.
-    \end{enumerate}
-    Thus, the total time is:
-    \[ T(n, p) = O\left(\frac{n}{p'} + \log p'\right)\]
-
-    \item \textbf{Speedup:}
-    \[
-      S(n, p) = \frac{T(n, 1)}{T(n, p)} = \frac{O(n)}{T(n, p)} =O\left(\frac{n}{\frac{n}{p'} + \log p'}\right) = O\left(\frac{np'}{n + p' \log p'}\right)
-    \]
-    % \begin{itemize}
-    %   \item If $p \ll n$, then $T(n, p)=O(n/p+\log p)=O(n/p)$. Thus, $S(n, p)=O(p)$.
-    %   \item Otherwise, $T(n, p)=O(1+\log n)=O(\log n)$. Thus, $S(n, p)=O\left(n/\log(n)\right)$.
-    % \end{itemize}
-
-    \item \textbf{Efficiency:}
-    \[
-      E(n, p) = \frac{S(n, p)}{p} = O\left(\frac{p'}{p} \cdot \frac{n}{n + p' \log p'}\right) = O\left(\frac{n}{n + p' \log p'}\right)
-    \]
-    % \begin{itemize}
-    %   \item If $p \ll n$, then $E(n,p)=O(p/p)=O(1)$.
-    %   \item Otherwise, $E(n,p)=O((n/\log n)/p)=O(n/(p \log n))$.
-    % \end{itemize}
-
-    \item \textbf{Work Efficiency:} The algorithm is work efficient because $W(n,p) = W(n,1) = O(n)$ 
-\end{itemize}
 \item % 4
-In this problem, we suppose that $n$ is divisible by $p$ for simplicity.
+\input{p4}
 
-Consider the following PRAM algorithm:
-\begin{coding}[bash]
-Matrix-Vector-Multiply(A, x, y, n, p):
-  block_size = n / p
-  parfor i = 0 to p-1
-    parfor j = 0 to p-1
-      A_block = global_read(
-        A[i*block_size:(i+1)*block_size-1]
-         [j*block_size:(j+1)*block_size-1]
-      ) # ER
-      x_block = global_read(x[j*block_size:(j+1)*block_size-1]) # CR
-      local_sum = SEQ_MATVEC(A_block, x_block)  # sequential
-      # note: each partial_y[i][j] is vector of size block_size
-      partial_y[i][j] = global_write(local_sum) # EW
-      
-  parfor i = 0 to p-1
-    # parallel binary tree reduction
-    y_block = reduction(partial_y[i], p) 
-    y[i*block_size:(i+1)*block_size-1] = global_write(y_block) # EW
-\end{coding}
-
-The algorithm consists of two phases: The first computes partial matrix-vector products, and the second performs a reduction to sum these partial results.
-
-Phase 1: Each of the $p^2$ processors computes a partial matrix-vector product in parallel. For each processor, there are $O((n/p)^2)$ arithmetic operations, $O((n/p)^2)$ reads, and $O(n/p)$ writes. Therefore:
-\begin{align*}
-  T &= O((n/p)^2) \\
-  W &= O(p^2 \cdot (n/p)^2) = O(n^2)
-\end{align*}
-
-Phase 2: For each of the $p$ blocks: We need to sum $p$ partial result vectors (each of size $n/p$). We can perform this reduction using $p$ processors in a binary tree fashion. The reduction takes $O(\log p)$ steps, and each step involves adding two vectors of size $n/p$, which takes $O(n/p)$ time. There are a total of $p-1$ such additions. Therefore:
-\begin{align*}
-  T &= O((n/p) \log p) \\
-  W &= O(p \cdot (p-1) \cdot(n/p)) = O(pn)
-\end{align*}
-
-In total, the algorithm has:
-\begin{align*}
-  T(n,p) &= O\left( \frac{n^2}{p^2} + \frac{n}{p} \log p \right) \\
-  W(n,p) &= O(n^2 + pn) = O(n^2)
-\end{align*}
-Speedup:
-\[
-  S(n,p) = \frac{T_{\text{sequential}}(n)}{T(n,p)} = O\left( \frac{n^2}{\frac{n^2}{p^2} + \frac{n}{p} \log p} \right) = O\left( \frac{p^2}{1 + \frac{p \log p}{n}} \right)
-\]
-The algorithm is work efficient because $W(n,p) = O(n^2) = W_{\text{sequential}}(n)$.
 \item % 5
 \item % 6 
 \end{enumerate}
