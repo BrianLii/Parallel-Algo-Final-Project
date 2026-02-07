@@ -8,7 +8,7 @@
 
 In the following analysis, we assume $p\leq n$. Otherwise, we substitute $p$ with $n$.
 
-For each $x_i$: Each of the $p$ processor compute $O(n/p)$ products. Then apply the binary tree reduction algorithm from lecture to compute the summation of these products in parallel. 
+For each $x_i$: Each of the $p$ processor compute $O(n/p)$ products. Then apply the binary tree reduction algorithm from lecture to compute the summation of these products in parallel.
 
 From the lecture, we know the time and work of the PRAM reduction algorithm:
 \[
@@ -20,3 +20,28 @@ The total time and work of the algorithm is:
     T(n, p) &= O(n) \cdot O\left(\frac{n}{p} + T_r(n, p)\right) = O\left(\frac{n^2}{p} + n \log p\right) \\
     W(n, p) &= O(n) \cdot O\left(\frac{n}{p}\cdot p + W_r(n, p)\right)= O(n^2)
 \end{align*}
+
+\textbf{Optional Improvement}
+
+If we partition $A$ into blocks where $A_{11}$ and $A_{22}$ are lower triangular matrices of size $n/2 \times n/2$:
+\[
+    \begin{pmatrix}
+        A_{11} & 0 \\
+        A_{21} & A_{22}
+    \end{pmatrix}
+    \begin{pmatrix}
+        x_1 \\
+        x_2
+    \end{pmatrix} =
+    \begin{pmatrix}
+        b_1 \\
+        b_2
+    \end{pmatrix}
+\]
+
+The system is solved in three parallelizable stages:
+\begin{enumerate}
+    \item Solve the first block: $x_1 = A_{11}^{-1}b_1$
+    \item Parallel update: $b_2' = b_2 - A_{21}x_1$
+    \item Solve the second block: $x_2 = A_{22}^{-1}b_2'$
+\end{enumerate}
