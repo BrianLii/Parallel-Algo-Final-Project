@@ -1,7 +1,7 @@
 \textbf{Work-Depth:}
 \begin{itemize}
     \item \textbf{Work:} $O(i)$ per $x_i$, so $W(n) = O(n^2)$
-    \item \textbf{Depth:} Each $x_i$ depends on $x_{i-1}$, so each $x_i$ can only be computed sequentially after $x_{i-1}$ is computed. For each $x_i$, the $A_{ij}x_j$ can be computed in parallel ($O(1)$ depth). The depth of computing the summation of these products is $O(\log i) = O(\log n)$ if we use a binary tree reduction. Therefore, the depth of the entire algorithm $D(n) = O(n\log n)$
+    \item \textbf{Depth:} Each $x_i$ depends on $x_{i-1}$, so each $x_i$ can only be computed sequentially after $x_{i-1}$ is computed. For each $x_i$, the $A_{ij}x_j$ can be computed in parallel ($O(1)$ depth). The depth of computing the summation of these products is $O(\log i)$ if we use a binary tree reduction. Therefore, the depth of the entire algorithm $D(n) = O(\log (n!)) = O(n\log n)$
 \end{itemize}
 
 \textbf{PRAM:}

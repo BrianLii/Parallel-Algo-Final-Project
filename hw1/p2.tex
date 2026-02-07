@@ -6,19 +6,19 @@ Outer-Product(n, x, y, A):
       A[i][j] = x[i] * y[j]
 \end{coding}
 \begin{itemize}
-  \item Work:
+  \item \textbf{Work}:
 
   The inner loop: $W=\sum_j{W_j}=\sum_j{1}=n$\\
   The outer loop: $W=\sum_i{W_i}=\sum_i{n}=n^2$
 
   $\therefore$ the work $W(n)=n^2$
-  \item Depth:
+  \item \textbf{Depth}:
 
   The inner loop: $D=\max_j{D_j}=\max_j{1}=1$\\
   The outer loop: $D=\max_i{D_i}=\max_i{1}=1$
   
   $\therefore$ the depth $D(n)=1$
-  \item Parallelism: 
+  \item \textbf{Parallelism}: 
   
   $P(n)=W(n)/D(n)=n^2$
 \end{itemize}

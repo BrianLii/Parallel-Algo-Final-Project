@@ -29,7 +29,7 @@ Phase 1: Each of the $p^2$ processors computes a partial matrix-vector product i
   W &= O(p^2 \cdot (n/p)^2) = O(n^2)
 \end{align*}
 
-Phase 2: For each of the $p$ blocks: We need to sum $p$ partial result vectors (each of size $n/p$). We can perform this reduction using $p$ processors in a binary tree fashion. The reduction takes $O(\log p)$ steps, and each step involves adding two vectors of size $n/p$, which takes $O(n/p)$ time. There are a total of $p-1$ such additions. Therefore:
+Phase 2: For each of the $p$ blocks, we need to sum $p$ partial result vectors (each of size $n/p$). We can perform this reduction using $p$ processors in a binary tree fashion. The reduction takes $O(\log p)$ steps, and each step involves adding two vectors of size $n/p$, which takes $O(n/p)$ time. There are a total of $p-1$ such additions. Therefore:
 \begin{align*}
   T &= O((n/p) \log p) \\
   W &= O(p \cdot (p-1) \cdot(n/p)) = O(pn)
