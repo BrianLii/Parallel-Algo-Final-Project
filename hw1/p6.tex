@@ -1,0 +1,28 @@
+Suppose the binary decomposition of $p$ is
+\[
+p = 2^{d_1} + 2^{d_2} + \ldots + 2^{d_m},\quad \text{where $d_1 < d_2 < \ldots < d_m$}
+\]
+
+We can partition the $p$ processors into several hypercubes $\{C_1, C_2, \ldots, C_m\}$ of distinct dimensions $\{d_1, d_2, \ldots d_m\}$ and each processor holds at most $\lceil n/p\rceil$ array elements. For instance, if $p=13=1101_2$, then the hypercubes have dimensions $0, 2, 3$ (sizes $1, 4, 8$, respectively).
+
+The algorithm consists of 3 phases:
+\begin{enumerate}
+    \item Phase 1: Each processor performs a local sequential reduction of its $n/p$ elements.
+    \[
+        T_1 \approx t_{\text{add}}\frac  np
+    \]
+    where $t_{\text{add}}$ is the time for performing one addition.
+
+    \item Phase 2: Each $C_i$ performs an all-to-one reduction. The time is dominated by the largest hypercube $C_m$ with dimension $d_m = \lfloor \log p \rfloor$. Since the message size is now $1$:
+    \[
+        T_2 = (t_s+t_w)\lfloor\log p\rfloor
+    \]   
+    \item Phase 3: The results from the ``roots'' of the smaller hypercubes ($C_1, \dots, C_{m-1}$) must be combined with the result in $C_m$. First, each $m-1$ result is sent to the designated processor in $C_m$. Assuming direct links for these messages, this takes ($t_s + t_w$). Then perform a reduction on these $m$ results. The reduction takes
+    \[
+        T_3 = (t_s+t_w)(1+\lceil \log m \rceil)\approx (t_s+t_w)\log \log p
+    \]
+ \end{enumerate}
+The total wall-clock time is the sum of the three phases:
+\[
+    T(n,p)\approx t_{\text{add}}\frac np + (t_s+t_w)(\log p + \log \log p) 
+\]
