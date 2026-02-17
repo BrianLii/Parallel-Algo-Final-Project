@@ -1,0 +1,16 @@
+\begin{itemize}
+\item \textbf{Team members:} Chang-Yen Li (cl54469)
+\item \textbf{Problem Statement:} 
+Large Language Model (LLM) inference is severely bottlenecked by memory bandwidth and fragmentation during the autoregressive decode phase, leading to suboptimal GPU utilization. This project aims to address these inefficiencies by implementing a custom inference engine for Llama 3 (8B or 3B) from scratch, tackling the challenges of dynamic sequence lengths and non-contiguous memory access.
+
+\item \textbf{Algorithmic Approach:} 
+I will implement the Llama 3 architecture featuring Grouped Query Attention (GQA) and KV caching to reduce memory traffic. To optimize throughput and solve memory fragmentation, I will implement In-flight Batching and explore PagedAttention to manage non-contiguous KV blocks. Low-level optimizations will include custom CUDA kernels using warp-level reductions and memory coalescing to hide memory latency.
+
+\item \textbf{Programming API:} 
+The system will be implemented using C++ for host logic and raw CUDA for custom GPU kernels, explicitly managing thread hierarchy and shared memory. I will specifically reference high-performance techniques found in NVIDIA TensorRT-LLM, such as efficient KV cache management strategies and kernel fusion, to guide the implementation.
+
+\item \textbf{Deliverables:} 
+I will provide a comparative benchmark of my optimized implementation against a naive baseline, reporting key metrics including Throughput (tokens/sec), Time-To-First-Token (TTFT), and Inter-Token Latency (ITL) across increasing batch sizes. I will utilize NVIDIA Nsight Systems and Nsight Compute to perform roofline analysis, validating the reduction in memory stalls and the effectiveness of the PagedAttention mechanism.
+
+\item \textbf{Team Members Responsibilities:} I'm the only team member.
+\end{itemize}
